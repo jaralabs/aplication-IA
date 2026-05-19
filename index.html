@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14B86A" />
+    <meta
+      name="description"
+      content="Eco-Salud Comunitaria: prototipo móvil para brigadas rurales de fisioterapia ambiental y monitoreo hídrico."
+    />
+    <title>Eco-Salud Comunitaria</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 10.8 12 3l9 7.8v8.4a1.8 1.8 0 0 1-1.8 1.8h-4.4v-6.3H9.2V21H4.8A1.8 1.8 0 0 1 3 19.2Z" />
+      </symbol>
+      <symbol id="i-report" viewBox="0 0 24 24">
+        <path d="M7 3h7.2L20 8.8V21H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z" />
+        <path d="M14 3v6h6M8 13h8M8 17h6" />
+      </symbol>
+      <symbol id="i-family" viewBox="0 0 24 24">
+        <path d="M8 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 8 11Zm8-1.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z" />
+        <path d="M2.8 20.5a5.2 5.2 0 0 1 10.4 0M13.8 18.8a4.3 4.3 0 0 1 7.4 1.7" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M5 4.5h6.1A3.9 3.9 0 0 1 15 8.4v11.1H8.5A3.5 3.5 0 0 0 5 23Z" />
+        <path d="M19 4.5h-4a3.9 3.9 0 0 0-3.9 3.9v11.1h4.4A3.5 3.5 0 0 1 19 23Z" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M12 12.5a4.4 4.4 0 1 0 0-8.8 4.4 4.4 0 0 0 0 8.8Z" />
+        <path d="M4.2 21a7.8 7.8 0 0 1 15.6 0" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-water" viewBox="0 0 24 24">
+        <path d="M12 3.2c3.4 4 6.1 7.5 6.1 10.6a6.1 6.1 0 0 1-12.2 0C5.9 10.7 8.6 7.2 12 3.2Z" />
+        <path d="M9.3 14.2a3 3 0 0 0 3 3" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M20.7 5.9a5.2 5.2 0 0 0-7.3 0L12 7.3l-1.4-1.4a5.2 5.2 0 1 0-7.3 7.3L12 22l8.7-8.8a5.2 5.2 0 0 0 0-7.3Z" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <path d="M4 8.2A2.2 2.2 0 0 1 6.2 6h2.4l1.2-2h4.4l1.2 2h2.4A2.2 2.2 0 0 1 20 8.2v9.6a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8Z" />
+        <path d="M12 16.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="m8 5 8-3 5 2v15l-8 3-8-3-2 1V5l5-2Z" />
+        <path d="M8 5v14M16 2v15" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 19V5M4 19h16" />
+        <path d="M8 16v-5M12 16V8M16 16v-8" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 10a6 6 0 0 0-12 0c0 7-3 7-3 8.7h18C21 17 18 17 18 10Z" />
+        <path d="M10 21a2.3 2.3 0 0 0 4 0" />
+      </symbol>
+      <symbol id="i-sync" viewBox="0 0 24 24">
+        <path d="M20 6v5h-5M4 18v-5h5" />
+        <path d="M18.2 11A6.5 6.5 0 0 0 7 6.8L4 10M5.8 13A6.5 6.5 0 0 0 17 17.2L20 14" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v5.7c0 5-3.4 8.1-8 9.3-4.6-1.2-8-4.3-8-9.3V6Z" />
+        <path d="m8.8 12 2.1 2.1 4.5-4.8" />
+      </symbol>
+      <symbol id="i-gps" viewBox="0 0 24 24">
+        <path d="M12 21s7-5.7 7-11.2a7 7 0 0 0-14 0C5 15.3 12 21 12 21Z" />
+        <path d="M12 12.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8Z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.2 4.2L19 6.8" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M12 15.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6Z" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 0 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 0 1 4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2.8a2 2 0 0 1 0-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 0 1 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V2.8a2 2 0 0 1 4 0V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 0 1 19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z" />
+      </symbol>
+    </svg>
+
+    <main class="device-shell" aria-label="Prototipo móvil Eco-Salud Comunitaria">
+      <section class="phone" id="phone">
+        <div class="status-bar" aria-hidden="true">
+          <span>12:45</span>
+          <span class="status-dots">LTE 82%</span>
+        </div>
+
+        <section class="splash-screen is-visible" id="splashScreen" aria-label="Pantalla de bienvenida">
+          <div class="splash-card">
+            <div class="brand-mark brand-mark-large">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="#E9FFF5" />
+                <path d="M32 9c9.2 10.4 16.5 19.5 16.5 28.2a16.5 16.5 0 0 1-33 0C15.5 28.5 22.8 19.4 32 9Z" fill="#14B86A" />
+                <path d="M22 37c8.1 2.2 14.4-1 20-7" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" />
+                <path d="M32 22v20M22 32h20" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="splash-illustration" aria-hidden="true">
+              <svg viewBox="0 0 280 180">
+                <rect x="24" y="105" width="232" height="40" rx="20" fill="#E8F7FF" />
+                <path d="M45 125c35-28 58-28 94 0s60 25 96 0" fill="none" stroke="#1E88E5" stroke-width="8" stroke-linecap="round" />
+                <circle cx="85" cy="78" r="34" fill="#DDF7EA" />
+                <path d="M76 80h18M85 71v18" stroke="#14B86A" stroke-width="8" stroke-linecap="round" />
+                <path d="M158 43c19 18 32 35 32 52a32 32 0 1 1-64 0c0-17 13-34 32-52Z" fill="#BDE9FF" />
+                <path d="M146 100c12 4 24 0 34-10" stroke="#1E88E5" stroke-width="7" fill="none" stroke-linecap="round" />
+                <rect x="194" y="55" width="46" height="64" rx="18" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="3" />
+                <path d="M204 78h26M204 94h18" stroke="#14B86A" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h1>Eco-Salud Comunitaria</h1>
+            <p>Monitoreo comunitario para la salud y el agua.</p>
+            <div class="loader-line"><span></span></div>
+          </div>
+        </section>
+
+        <section class="login-screen is-active" id="loginScreen" aria-label="Acceso">
+          <div class="login-top">
+            <div class="brand-row">
+              <div class="brand-mark">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="30" fill="#E9FFF5" />
+                  <path d="M32 9c9.2 10.4 16.5 19.5 16.5 28.2a16.5 16.5 0 0 1-33 0C15.5 28.5 22.8 19.4 32 9Z" fill="#14B86A" />
+                  <path d="M32 22v20M22 32h20" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <p>Brigadas rurales</p>
+                <h1>Eco-Salud Comunitaria</h1>
+              </div>
+            </div>
+            <div class="connection-chip">
+              <span class="pulse-dot"></span>
+              Modo offline disponible
+            </div>
+          </div>
+
+          <form class="login-card" id="loginForm">
+            <label>
+              Usuario
+              <input type="text" value="brigadista.cauca" autocomplete="username" />
+            </label>
+            <label>
+              Contraseña
+              <input type="password" value="salud123" autocomplete="current-password" />
+            </label>
+            <button class="primary-button" type="submit">
+              <span>Iniciar sesión</span>
+              <svg><use href="#i-check" /></svg>
+            </button>
+            <button class="secondary-button" type="button" data-enter-app>
+              Acceso rápido brigadista
+            </button>
+            <button class="ghost-button" type="button" data-enter-app data-offline>
+              Continuar offline
+            </button>
+          </form>
+
+          <div class="offline-note">
+            <svg><use href="#i-shield" /></svg>
+            Los registros se guardan en este dispositivo y se sincronizan al recuperar señal.
+          </div>
+        </section>
+
+        <section class="app-shell" id="appShell" aria-label="Aplicación Eco-Salud Comunitaria">
+          <header class="app-header">
+            <div>
+              <p class="eyebrow" id="screenEyebrow">Centro de control</p>
+              <h2 id="screenTitle">Inicio</h2>
+            </div>
+            <div class="header-actions">
+              <button class="icon-button" type="button" aria-label="Sincronizar" id="syncButton">
+                <svg><use href="#i-sync" /></svg>
+              </button>
+              <button class="icon-button alert-dot" type="button" aria-label="Notificaciones">
+                <svg><use href="#i-bell" /></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="content-scroll" id="contentScroll">
+            <section class="screen is-current" data-screen="home" aria-label="Dashboard principal">
+              <div class="field-status">
+                <span class="connection-chip online-chip"><span class="pulse-dot"></span> Baja señal</span>
+                <span class="connection-chip sync-chip">12 datos pendientes</span>
+              </div>
+
+              <article class="notification-card">
+                <div class="notification-icon">
+                  <svg><use href="#i-water" /></svg>
+                </div>
+                <div>
+                  <strong>Alerta inteligente</strong>
+                  <p>Se detectaron nuevos focos de contaminación en Sector Sur.</p>
+                </div>
+              </article>
+
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span>Visitas</span>
+                  <strong>48</strong>
+                  <small>+12 hoy</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Alertas</span>
+                  <strong>9</strong>
+                  <small>3 altas</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Cobertura</span>
+                  <strong>72%</strong>
+                  <small>4 veredas</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Críticas</span>
+                  <strong>5</strong>
+                  <small>Prioridad</small>
+                </article>
+              </div>
+
+              <div class="quick-actions" aria-label="Acciones rápidas">
+                <button class="quick-action" type="button" data-open-screen="visit">
+                  <span><svg><use href="#i-plus" /></svg></span>
+                  Nueva visita
+                </button>
+                <button class="quick-action" type="button" data-open-screen="reports">
+                  <span><svg><use href="#i-camera" /></svg></span>
+                  Reporte ambiental
+                </button>
+                <button class="quick-action" type="button" data-open-screen="education">
+                  <span><svg><use href="#i-book" /></svg></span>
+                  Educación
+                </button>
+                <button class="quick-action" type="button" data-open-screen="analytics">
+                  <span><svg><use href="#i-chart" /></svg></span>
+                  Analítica
+                </button>
+              </div>
+
+              <section class="section-block">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Zonas críticas</p>
+                    <h3>Prioridad de atención</h3>
+                  </div>
+                  <button class="text-button" type="button" data-open-screen="map">Mapa</button>
+                </div>
+                <div class="priority-list">
+                  <article class="family-card high">
+                    <div class="family-avatar">AM</div>
+                    <div>
+                      <strong>Familia Amaya</strong>
+                      <p>Sector Sur · Última visita hace 8 días</p>
+                    </div>
+                    <span class="risk-pill risk-high">Alto</span>
+                  </article>
+                  <article class="family-card medium">
+                    <div class="family-avatar">RP</div>
+                    <div>
+                      <strong>Familia Rojas</strong>
+                      <p>La Rivera · Turbidez reportada</p>
+                    </div>
+                    <span class="risk-pill risk-medium">Medio</span>
+                  </article>
+                  <article class="family-card low">
+                    <div class="family-avatar">VC</div>
+                    <div>
+                      <strong>Familia Valencia</strong>
+                      <p>El Carmen · Control preventivo</p>
+                    </div>
+                    <span class="risk-pill risk-low">Bajo</span>
+                  </article>
+                </div>
+              </section>
+
+              <section class="section-block">
+                <div class="section-head compact">
+                  <h3>Semáforo comunitario</h3>
+                  <span class="mini-badge">Actualizado 12:40</span>
+                </div>
+                <div class="traffic-grid">
+                  <div><span class="traffic-dot high"></span><strong>3</strong><small>Alto</small></div>
+                  <div><span class="traffic-dot medium"></span><strong>11</strong><small>Medio</small></div>
+                  <div><span class="traffic-dot low"></span><strong>27</strong><small>Bajo</small></div>
+                </div>
+              </section>
+            </section>
+
+            <section class="screen" data-screen="visit" aria-label="Nueva visita familiar">
+              <div class="stepper" aria-label="Progreso de visita">
+                <span class="is-active">1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>4</span>
+              </div>
+
+              <form class="visit-form">
+                <div class="visit-step is-active" data-step="1">
+                  <h3>Identificación familiar</h3>
+                  <label>
+                    Buscar familia
+                    <input type="search" value="Familia Amaya" />
+                  </label>
+                  <button class="secondary-button inline" type="button">Nueva familia</button>
+                  <label>
+                    Sector
+                    <select>
+                      <option>Sector Sur</option>
+                      <option>La Rivera</option>
+                      <option>El Carmen</option>
+                      <option>Quebrada Alta</option>
+                    </select>
+                  </label>
+                  <div class="mini-grid">
+                    <div class="readonly-box">
+                      <span>Fecha</span>
+                      <strong id="autoDate">19 May</strong>
+                    </div>
+                    <div class="readonly-box">
+                      <span>Hora</span>
+                      <strong id="autoTime">12:45</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="visit-step" data-step="2">
+                  <h3>Evaluación física</h3>
+                  <div class="symptom-grid">
+                    <label class="symptom-card">
+                      <span>Dolor</span>
+                      <input type="range" min="0" max="10" value="6" data-risk-input />
+                      <strong>6/10</strong>
+                    </label>
+                    <label class="symptom-card">
+                      <span>Fatiga</span>
+                      <input type="range" min="0" max="10" value="7" data-risk-input />
+                      <strong>7/10</strong>
+                    </label>
+                    <label class="symptom-card">
+                      <span>Debilidad muscular</span>
+                      <input type="range" min="0" max="10" value="5" data-risk-input />
+                      <strong>5/10</strong>
+                    </label>
+                    <label class="symptom-card">
+                      <span>Movilidad</span>
+                      <input type="range" min="0" max="10" value="4" data-risk-input />
+                      <strong>4/10</strong>
+                    </label>
+                  </div>
+                  <div class="hydration-scale" role="radiogroup" aria-label="Hidratación">
+                    <button type="button" class="scale-option">Buena</button>
+                    <button type="button" class="scale-option is-selected">Regular</button>
+                    <button type="button" class="scale-option">Crítica</button>
+                  </div>
+                </div>
+
+                <div class="visit-step" data-step="3">
+                  <h3>Observaciones</h3>
+                  <div class="quick-notes">
+                    <button type="button">Dolor lumbar</button>
+                    <button type="button">Calambres</button>
+                    <button type="button">Baja ingesta agua</button>
+                    <button type="button">Trabajo agrícola</button>
+                  </div>
+                  <label>
+                    Recomendaciones fisioterapéuticas
+                    <textarea rows="5">Movilidad suave de columna, pausas activas y orientación sobre hidratación segura.</textarea>
+                  </label>
+                </div>
+
+                <div class="visit-step" data-step="4">
+                  <h3>Nivel de riesgo</h3>
+                  <div class="risk-summary">
+                    <div class="risk-meter" id="riskMeter">
+                      <span></span>
+                    </div>
+                    <strong id="riskLabel">Riesgo medio</strong>
+                    <p id="riskDescription">Requiere seguimiento en 72 horas y verificación de fuente hídrica.</p>
+                  </div>
+                  <div class="summary-card">
+                    <span>Resumen final</span>
+                    <p>Familia Amaya · Sector Sur · síntomas físicos moderados con exposición ambiental reportada.</p>
+                  </div>
+                </div>
+
+                <div class="form-nav">
+                  <button class="secondary-button" type="button" id="prevStep">Atrás</button>
+                  <button class="primary-button" type="button" id="nextStep">Continuar</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="screen" data-screen="reports" aria-label="Reporte ambiental">
+              <div class="segmented-control" role="tablist" aria-label="Reportes ambientales">
+                <button class="is-selected" type="button" data-report-panel="capture">Inspección</button>
+                <button type="button" data-report-panel="map">Mapa</button>
+              </div>
+
+              <div class="report-panel is-active" data-panel="capture">
+                <article class="camera-card">
+                  <div class="camera-overlay">
+                    <div class="scan-frame"></div>
+                    <span class="gps-chip"><svg><use href="#i-gps" /></svg> Buscando GPS...</span>
+                    <span class="mode-chip">Modo alerta ambiental</span>
+                    <button class="capture-button" type="button" aria-label="Capturar evidencia">
+                      <svg><use href="#i-camera" /></svg>
+                    </button>
+                  </div>
+                </article>
+
+                <section class="section-block">
+                  <h3>Tipo de contaminación</h3>
+                  <div class="type-grid">
+                    <button class="type-card is-selected" type="button">Basura</button>
+                    <button class="type-card" type="button">Turbidez</button>
+                    <button class="type-card" type="button">Aguas estancadas</button>
+                    <button class="type-card" type="button">Malos olores</button>
+                    <button class="type-card" type="button">Residuos contaminantes</button>
+                  </div>
+                </section>
+
+                <section class="section-block">
+                  <div class="section-head compact">
+                    <h3>Nivel de riesgo</h3>
+                    <strong class="risk-number" id="environmentRiskValue">4/5</strong>
+                  </div>
+                  <input class="wide-range" type="range" min="1" max="5" value="4" id="environmentRisk" />
+                  <button class="primary-button full" type="button" id="saveReport">Guardar reporte offline</button>
+                </section>
+              </div>
+
+              <div class="report-panel" data-panel="map">
+                <div class="risk-map">
+                  <div class="map-river"></div>
+                  <button class="map-pin high" style="left: 70%; top: 26%" aria-label="Sector Sur riesgo alto"></button>
+                  <button class="map-pin medium" style="left: 36%; top: 42%" aria-label="La Rivera riesgo medio"></button>
+                  <button class="map-pin low" style="left: 22%; top: 68%" aria-label="El Carmen riesgo bajo"></button>
+                  <button class="map-pin high" style="left: 58%; top: 72%" aria-label="Quebrada Alta riesgo alto"></button>
+                  <div class="map-label">Mapa comunitario</div>
+                </div>
+                <div class="filter-row">
+                  <button class="filter-chip is-selected" type="button">Todos</button>
+                  <button class="filter-chip" type="button">Agua</button>
+                  <button class="filter-chip" type="button">Salud</button>
+                  <button class="filter-chip" type="button">Últimas 24 h</button>
+                </div>
+                <div class="map-stats">
+                  <article><strong>14</strong><span>Pines activos</span></article>
+                  <article><strong>5</strong><span>Prioridad roja</span></article>
+                  <article><strong>81%</strong><span>GPS válido</span></article>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="map" aria-label="Mapa de riesgo comunitario">
+              <div class="risk-map large">
+                <div class="map-river"></div>
+                <button class="map-pin high" style="left: 72%; top: 24%"></button>
+                <button class="map-pin medium" style="left: 34%; top: 40%"></button>
+                <button class="map-pin low" style="left: 18%; top: 70%"></button>
+                <button class="map-pin high" style="left: 55%; top: 72%"></button>
+                <button class="map-pin medium" style="left: 80%; top: 64%"></button>
+                <div class="map-label">Sectores priorizados</div>
+              </div>
+              <div class="filter-row">
+                <button class="filter-chip is-selected" type="button">Contaminación</button>
+                <button class="filter-chip" type="button">Síntomas</button>
+                <button class="filter-chip" type="button">Brigadas</button>
+              </div>
+              <section class="section-block">
+                <h3>Capas activas</h3>
+                <div class="layer-list">
+                  <label><input type="checkbox" checked /> Riesgo hídrico</label>
+                  <label><input type="checkbox" checked /> Familias vulnerables</label>
+                  <label><input type="checkbox" /> Rutas de brigada</label>
+                </div>
+              </section>
+            </section>
+
+            <section class="screen" data-screen="analytics" aria-label="Dashboard analítico">
+              <div class="analytics-hero">
+                <div>
+                  <p>Riesgo compuesto</p>
+                  <strong>68%</strong>
+                  <span>Medio alto · requiere brigada</span>
+                </div>
+                <div class="circle-progress" style="--value: 68">
+                  <span>68</span>
+                </div>
+              </div>
+
+              <div class="metric-list">
+                <article class="metric-card">
+                  <div><strong>Fatiga</strong><span>Familias evaluadas</span></div>
+                  <div class="bar"><span style="width: 62%"></span></div>
+                  <b>62%</b>
+                </article>
+                <article class="metric-card">
+                  <div><strong>Deshidratación</strong><span>Signos detectados</span></div>
+                  <div class="bar warning"><span style="width: 48%"></span></div>
+                  <b>48%</b>
+                </article>
+                <article class="metric-card">
+                  <div><strong>Dolor muscular</strong><span>Casos reportados</span></div>
+                  <div class="bar danger"><span style="width: 36%"></span></div>
+                  <b>36%</b>
+                </article>
+              </div>
+
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <span>Viviendas</span>
+                  <strong>132</strong>
+                  <small>visitadas</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Alertas</span>
+                  <strong>21</strong>
+                  <small>activas</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Brigadas</span>
+                  <strong>6</strong>
+                  <small>en campo</small>
+                </article>
+                <article class="kpi-card">
+                  <span>Offline</span>
+                  <strong>34</strong>
+                  <small>registros</small>
+                </article>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="families" aria-label="Familias">
+              <button class="primary-button full" type="button" data-open-screen="visit">
+                <svg><use href="#i-plus" /></svg>
+                Nueva visita familiar
+              </button>
+              <div class="search-box">
+                <input type="search" placeholder="Buscar por familia o sector" />
+              </div>
+              <div class="priority-list">
+                <article class="family-card high">
+                  <div class="family-avatar">AM</div>
+                  <div>
+                    <strong>Familia Amaya</strong>
+                    <p>5 integrantes · Sector Sur</p>
+                  </div>
+                  <span class="risk-pill risk-high">Alto</span>
+                </article>
+                <article class="family-card medium">
+                  <div class="family-avatar">RP</div>
+                  <div>
+                    <strong>Familia Rojas</strong>
+                    <p>3 integrantes · La Rivera</p>
+                  </div>
+                  <span class="risk-pill risk-medium">Medio</span>
+                </article>
+                <article class="family-card low">
+                  <div class="family-avatar">VC</div>
+                  <div>
+                    <strong>Familia Valencia</strong>
+                    <p>4 integrantes · El Carmen</p>
+                  </div>
+                  <span class="risk-pill risk-low">Bajo</span>
+                </article>
+                <article class="family-card medium">
+                  <div class="family-avatar">MQ</div>
+                  <div>
+                    <strong>Familia Mosquera</strong>
+                    <p>6 integrantes · Quebrada Alta</p>
+                  </div>
+                  <span class="risk-pill risk-medium">Medio</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="education" aria-label="Educación offline">
+              <div class="offline-library">
+                <div>
+                  <p class="eyebrow">Biblioteca offline</p>
+                  <h3>Guías preventivas descargadas</h3>
+                </div>
+                <span>100%</span>
+              </div>
+              <div class="education-grid">
+                <article class="education-card">
+                  <div class="edu-art water"></div>
+                  <strong>Hidratación segura</strong>
+                  <p>Reconocer señales de deshidratación y agua apta para consumo.</p>
+                  <span>Guía visual · 4 min</span>
+                </article>
+                <article class="education-card">
+                  <div class="edu-art movement"></div>
+                  <strong>Ejercicios básicos</strong>
+                  <p>Rutina funcional para dolor muscular y movilidad rural.</p>
+                  <span>Mini video · offline</span>
+                </article>
+                <article class="education-card">
+                  <div class="edu-art filter"></div>
+                  <strong>Filtración artesanal</strong>
+                  <p>Pasos comunitarios para reducir turbidez y residuos visibles.</p>
+                  <span>Infografía · 5 pasos</span>
+                </article>
+                <article class="education-card">
+                  <div class="edu-art posture"></div>
+                  <strong>Higiene postural</strong>
+                  <p>Prevención para cargas, cultivos y labores domésticas.</p>
+                  <span>Tarjetas · lectura fácil</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="profile" aria-label="Perfil y configuración">
+              <article class="profile-card">
+                <div class="profile-avatar">LC</div>
+                <div>
+                  <strong>Laura Cárdenas</strong>
+                  <p>Fisioterapeuta comunitaria · Brigada Cauca 03</p>
+                </div>
+              </article>
+
+              <section class="section-block">
+                <h3>Configuración de campo</h3>
+                <div class="settings-list">
+                  <label class="setting-row">
+                    <span><svg><use href="#i-sync" /></svg> Modo offline</span>
+                    <input type="checkbox" checked />
+                  </label>
+                  <label class="setting-row">
+                    <span><svg><use href="#i-water" /></svg> Sincronizar con internet</span>
+                    <input type="checkbox" />
+                  </label>
+                  <label class="setting-row">
+                    <span><svg><use href="#i-settings" /></svg> Texto grande</span>
+                    <input type="checkbox" checked id="largeTextToggle" />
+                  </label>
+                </div>
+              </section>
+
+              <section class="section-block">
+                <h3>Accesibilidad</h3>
+                <div class="accessibility-row">
+                  <button class="filter-chip is-selected" type="button">Español</button>
+                  <button class="filter-chip" type="button">Alto contraste</button>
+                  <button class="filter-chip" type="button">Lectura simple</button>
+                </div>
+              </section>
+
+              <button class="secondary-button full" type="button" id="logoutButton">Cerrar sesión</button>
+            </section>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navegación principal">
+            <button class="is-active" type="button" data-tab="home">
+              <svg><use href="#i-home" /></svg>
+              Inicio
+            </button>
+            <button type="button" data-tab="reports">
+              <svg><use href="#i-report" /></svg>
+              Reportes
+            </button>
+            <button type="button" data-tab="families">
+              <svg><use href="#i-family" /></svg>
+              Familias
+            </button>
+            <button type="button" data-tab="education">
+              <svg><use href="#i-book" /></svg>
+              Educación
+            </button>
+            <button type="button" data-tab="profile">
+              <svg><use href="#i-user" /></svg>
+              Perfil
+            </button>
+          </nav>
+        </section>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">
+          <svg><use href="#i-check" /></svg>
+          <span>Registro guardado offline</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js?v=4" type="module"></script>
+  </body>
+</html>
